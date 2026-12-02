@@ -1,4 +1,4 @@
-/* Dream For You — petit assistant (v1). Aucune IA : des réponses écrites à l'avance, tirées du contenu du site
+/* Dream For You — petit assistant (v1b : contrôle régulier de la place de la bulle). Aucune IA : des réponses écrites à l'avance, tirées du contenu du site
    (expériences, tarifs, réservation, horaires, adresse), choisies par des mots-clés. Si rien ne correspond, il
    propose d'écrire sur WhatsApp. Au bureau, le QR code ouvre la même conversation WhatsApp depuis le téléphone.
    Aucune requête externe, aucun traceur. La langue suit celle du site (html[lang] : fr, en, de, es). */
@@ -215,6 +215,7 @@
     addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(place); clearTimeout(late); late = setTimeout(place, 300); }, { passive: true });
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function () { place(); }, { threshold: [0, 0.25, 0.5, 0.75, 1] }); zones.forEach(function (z) { io.observe(z); }); }
     addEventListener('resize', place); x.addEventListener('click', place); place();
+    setInterval(function () { if (!document.hidden) place(); }, 800); // la page change aussi de hauteur sans défilement (langue, médias)
     window.DFYAssist = { open: function () { open(true); }, ask: ask, match: match };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
